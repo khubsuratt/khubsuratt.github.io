@@ -11,7 +11,7 @@
   <meta property="og:type" content="product">
   <meta property="og:title" content="Khubsurat — Extrait De Parfum | House of Priest">
   <meta property="og:description" content="30% Pure Parfum · 50 ml · Spicy, Woody, Gourmand · 10–12 Hours Stay. ₹499, inclusive of all taxes. Restocking soon.">
-  <meta property="og:image" content="assets/product-box-bottle.jpg">
+  <meta property="og:image" content="assets/hero-03-bottle-mist.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicon (from @houseofpriest Instagram) -->
@@ -48,36 +48,98 @@
 
   <main>
 
-    <!-- 1. Hero -->
-    <section class="hero" id="hero" aria-label="Khubsurat Extrait De Parfum">
-      <div class="hero-stage">
-        <div class="scene">
-          <div class="hero-card" id="heroCard">
-            <div class="hero-card-inner">
-              <img src="assets/product-box-bottle.jpg" alt="House of Priest Khubsurat Extrait De Parfum 50 ml bottle and navy box" fetchpriority="high">
-            </div>
-            <div class="hero-badge" aria-label="30 percent pure parfum">
-              <span class="hero-badge-dot" aria-hidden="true"></span>
-              30% Pure Parfum
-            </div>
+    <!-- 1. Cinematic Scroll-Pinned Hero (matching archair.in hero-pin flow) -->
+    <section class="hero-scroll" id="hero" aria-label="Khubsurat Extrait De Parfum campaign film">
+      <div class="hero-pin">
+        <h1 class="sr-only">House of Priest — Khubsurat Extrait De Parfum, 50 ml, 30% Pure Parfum</h1>
+
+        <!-- Full-bleed film frames (swap in assets/hero-film.mp4 anytime via the hook below) -->
+        <div class="hero-frames" id="heroFrames" aria-hidden="true">
+          <!--
+          Drop-in AI video hook:
+          Uncomment once you generate an .mp4 (e.g. via Google Veo / Kling / Runway) from assets/hero-01..04:
+          <video class="hero-bg-video" src="assets/hero-film.mp4" autoplay muted loop playsinline preload="auto"></video>
+          -->
+          <div class="hero-frame is-active" data-frame="0">
+            <img src="assets/hero-01-box-drop.jpg" alt="House of Priest midnight navy box landing in golden dust and cobalt mist" fetchpriority="high">
+          </div>
+          <div class="hero-frame" data-frame="1">
+            <img src="assets/hero-02-bottle-emerge.jpg" alt="Khubsurat cobalt-to-amber glass bottle rising out of the open House of Priest box" loading="eager">
+          </div>
+          <div class="hero-frame" data-frame="2">
+            <img src="assets/hero-03-bottle-mist.jpg" alt="Khubsurat Extrait De Parfum bottle floating in royal cobalt silk and golden mist" loading="eager">
+          </div>
+          <div class="hero-frame" data-frame="3">
+            <img src="assets/hero-04-girl-spray.jpg" alt="Indian woman spraying Khubsurat perfume mist onto her neck" loading="eager">
           </div>
         </div>
 
-        <div class="hero-claims">
-          <p class="hero-kicker">House of Priest · Khubsurat</p>
-          <h1 class="jar-line">Stays ten to twelve hours.</h1>
-        </div>
-      </div>
+        <!-- Subtle drifting amber & cobalt mist particles -->
+        <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
 
-      <div class="hero-foot">
-        <p class="hero-summary">
-          Extrait De Parfum, 50 ml.<br>
-          <strong>₹499</strong>, inclusive of all taxes · Restocking soon.
-        </p>
-        <a class="hint" href="#shop" aria-label="Scroll to product details">
-          <span>Scroll to explore</span>
-          <span class="drip" aria-hidden="true"></span>
-        </a>
+        <!-- Cinematic vignette & legibility scrim -->
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <!-- Dynamic Chapter Claims -->
+        <div class="hero-overlay">
+          <div class="hero-claims" id="heroClaims">
+            <div class="hero-claim is-active" data-claim="0">
+              <p class="hero-kicker">House of Priest · 01</p>
+              <p class="jar-line">The arrival.</p>
+              <p class="hero-claim-sub">Midnight navy box. Matte luxury craft.</p>
+            </div>
+            <div class="hero-claim" data-claim="1">
+              <p class="hero-kicker">Khubsurat · 02</p>
+              <p class="jar-line">Pure extrait.</p>
+              <p class="hero-claim-sub">30% pure parfum oil concentration.</p>
+            </div>
+            <div class="hero-claim" data-claim="2">
+              <p class="hero-kicker">Khubsurat · 03</p>
+              <p class="jar-line">Spicy. Woody. Gourmand.</p>
+              <p class="hero-claim-sub">Warm spice, cinnamon, coffee, amber &amp; vanilla.</p>
+            </div>
+            <div class="hero-claim" data-claim="3">
+              <p class="hero-kicker">Be Khubsurat · 04</p>
+              <p class="jar-line">Stays ten to twelve hours.</p>
+              <p class="hero-claim-sub">50 ml · ₹499, inclusive of all taxes · Restocking soon.</p>
+            </div>
+          </div>
+
+          <!-- Bottom Cinematic Timeline & Controls -->
+          <div class="hero-foot">
+            <div class="hero-chapters" id="heroChapters" role="tablist" aria-label="Story chapters">
+              <button class="hero-chap is-active" type="button" role="tab" aria-selected="true" data-go-frame="0">
+                <span class="hero-chap-label">01 Box</span>
+                <span class="hero-chap-bar"><i></i></span>
+              </button>
+              <button class="hero-chap" type="button" role="tab" aria-selected="false" data-go-frame="1">
+                <span class="hero-chap-label">02 Reveal</span>
+                <span class="hero-chap-bar"><i></i></span>
+              </button>
+              <button class="hero-chap" type="button" role="tab" aria-selected="false" data-go-frame="2">
+                <span class="hero-chap-label">03 Scent</span>
+                <span class="hero-chap-bar"><i></i></span>
+              </button>
+              <button class="hero-chap" type="button" role="tab" aria-selected="false" data-go-frame="3">
+                <span class="hero-chap-label">04 Wear</span>
+                <span class="hero-chap-bar"><i></i></span>
+              </button>
+            </div>
+
+            <div class="hero-actions-right">
+              <button class="hero-auto-btn" id="heroAutoBtn" type="button" aria-label="Pause film sequence">
+                <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                <svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
+                <span id="heroAutoLabel">Auto</span>
+              </button>
+
+              <a class="hint" href="#shop" aria-label="Skip hero and scroll to shop">
+                <span>Scroll to shop</span>
+                <span class="drip" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
