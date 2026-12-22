@@ -1765,6 +1765,111 @@ button {
   transform: translateY(-1px);
 }
 
+/* ---------- Floating Instagram Action Button ---------- */
+.ig-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 50px;
+  height: 50px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(11, 25, 51, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(223, 188, 87, 0.62);
+  box-shadow: 0 12px 30px rgba(4, 10, 24, 0.42);
+  overflow: hidden;
+  transition:
+    bottom .42s var(--ease),
+    transform .32s var(--ease),
+    border-color .32s ease,
+    box-shadow .32s ease,
+    background .32s ease,
+    gap .32s var(--ease),
+    padding .32s var(--ease);
+}
+
+@media (min-width: 900px) {
+  .ig-fab {
+    right: 28px;
+    bottom: 28px;
+    min-width: 54px;
+    height: 54px;
+    padding: 0 16px;
+  }
+}
+
+/* Smoothly lift above the sticky bar when visible so zero overlap */
+.sticky-bar.is-visible ~ .ig-fab {
+  bottom: 86px;
+}
+
+@media (min-width: 900px) {
+  .sticky-bar.is-visible ~ .ig-fab {
+    bottom: 92px;
+  }
+}
+
+.ig-fab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 58%, #962fbf 82%, #4f5bd5 100%);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity .35s var(--ease);
+}
+
+.ig-fab svg {
+  flex-shrink: 0;
+}
+
+.ig-fab-label {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: max-width .38s var(--ease), opacity .28s ease;
+}
+
+.ig-fab:hover,
+.ig-fab:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 16px 38px rgba(214, 41, 118, 0.36);
+}
+
+.ig-fab:hover::before,
+.ig-fab:focus-visible::before {
+  opacity: 1;
+}
+
+@media (hover: hover) and (min-width: 640px) {
+  .ig-fab:hover,
+  .ig-fab:focus-visible {
+    gap: 9px;
+    padding: 0 20px;
+  }
+  .ig-fab:hover .ig-fab-label,
+  .ig-fab:focus-visible .ig-fab-label {
+    max-width: 140px;
+    opacity: 1;
+  }
+}
+
 /* ---------- Restock Notify Modal ---------- */
 .notify-dialog {
   width: min(92vw, 460px);
