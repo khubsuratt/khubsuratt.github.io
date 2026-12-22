@@ -1817,6 +1817,43 @@ button {
   }
 }
 
+/* Second Floating Action Button (♾) stacked cleanly above Instagram FAB */
+.m3-fab {
+  bottom: 82px;
+  border-color: rgba(185, 212, 255, 0.62);
+}
+
+@media (min-width: 900px) {
+  .m3-fab {
+    bottom: 94px;
+  }
+}
+
+.sticky-bar.is-visible ~ .m3-fab {
+  bottom: 146px;
+}
+
+@media (min-width: 900px) {
+  .sticky-bar.is-visible ~ .m3-fab {
+    bottom: 158px;
+  }
+}
+
+.m3-fab::before {
+  background: linear-gradient(135deg, #2145C2 0%, #5B7FFF 50%, #DFBC57 100%);
+}
+
+.m3-fab:hover,
+.m3-fab:focus-visible {
+  box-shadow: 0 16px 38px rgba(33, 69, 194, 0.44);
+}
+
+.m3-fab-glyph {
+  font-size: 21px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
 .ig-fab::before {
   content: "";
   position: absolute;
