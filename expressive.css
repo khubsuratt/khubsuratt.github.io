@@ -409,6 +409,7 @@ button, input {
 .m3-blob-bg {
   position: absolute;
   inset: -6%;
+  z-index: 0;
   background: radial-gradient(circle at 35% 30%, var(--md-tertiary-container), var(--md-primary) 78%);
   opacity: 0.48;
   border-radius: 62% 38% 46% 54% / 56% 42% 58% 44%;
@@ -417,6 +418,7 @@ button, input {
 
 .m3-hero-crop {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   clip-path: url(#m3-cookie);
@@ -433,18 +435,19 @@ button, input {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 46%;
 }
 
 .m3-sticker {
   position: absolute;
+  z-index: 4;
   display: grid;
   place-items: center;
   text-align: center;
   line-height: 0.95;
   font-family: var(--font-display);
   font-weight: 800;
-  box-shadow: 0 12px 26px rgba(16, 27, 60, 0.2);
+  box-shadow: 0 12px 26px rgba(16, 27, 60, 0.24);
   transition: transform .45s var(--spring);
 }
 

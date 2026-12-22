@@ -1848,12 +1848,6 @@ button {
   box-shadow: 0 16px 38px rgba(33, 69, 194, 0.44);
 }
 
-.m3-fab-glyph {
-  font-size: 21px;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
 .ig-fab::before {
   content: "";
   position: absolute;
