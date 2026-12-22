@@ -121,7 +121,7 @@ function makeBoxFrontTexture() {
   ctx.save();
   ctx.translate(656, 565);
   ctx.rotate(-Math.PI / 2);
-  ctx.font = "700 250px Archivo, 'Helvetica Neue', Arial, sans-serif";
+  ctx.font = "700 250px Montserrat, 'Helvetica Neue', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#1746bf";
@@ -136,7 +136,7 @@ function makeBoxFrontTexture() {
   ctx.save();
   ctx.translate(226, 725);
   ctx.rotate(-Math.PI / 2);
-  ctx.font = "700 164px Archivo, 'Helvetica Neue', Arial, sans-serif";
+  ctx.font = "700 164px Montserrat, 'Helvetica Neue', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#f4f7fc";
@@ -144,11 +144,11 @@ function makeBoxFrontTexture() {
   ctx.restore();
 
   // Bottom fine spec text cleanly separated below royal-blue "PRIEST"
-  ctx.font = "600 30px Archivo, 'Helvetica Neue', Arial, sans-serif";
+  ctx.font = "600 30px Montserrat, 'Helvetica Neue', Arial, sans-serif";
   ctx.fillStyle = "#dce6fa";
   ctx.textAlign = "center";
   ctx.fillText("EXTRAIT DE PARFUM", 688, 1218);
-  ctx.font = "600 28px Archivo, 'Helvetica Neue', Arial, sans-serif";
+  ctx.font = "600 28px Montserrat, 'Helvetica Neue', Arial, sans-serif";
   ctx.fillText("e50ML   1.7 FL.OZ.", 688, 1262);
 
   const tex = new THREE.CanvasTexture(c);
@@ -278,9 +278,11 @@ function makeBottleLabelTexture() {
   ctx.shadowBlur = 10;
   ctx.fillText("house of priest", 512, 745);
 
-  // Bottom corners "EDP" / "50 ML"
-  ctx.shadowBlur = 6;
-  ctx.font = "700 44px Archivo, 'Helvetica Neue', Arial, sans-serif";
+  // Bottom corners "EDP" / "50 ML" — dark navy ink for crisp contrast over luminous amber-gold glass base
+  ctx.shadowColor = "rgba(255, 245, 200, 0.45)";
+  ctx.shadowBlur = 4;
+  ctx.fillStyle = "rgba(10, 22, 52, 0.88)";
+  ctx.font = "700 44px Montserrat, Archivo, 'Helvetica Neue', Arial, sans-serif";
   ctx.textAlign = "left";
   ctx.fillText("EDP", 92, 1185);
   ctx.textAlign = "right";
@@ -320,18 +322,39 @@ function makeShadowTexture() {
   return new THREE.CanvasTexture(c);
 }
 
-function makeMistParticleTexture() {
+function makeVaporPuffTexture() {
   const c = document.createElement("canvas");
-  c.width = 128;
-  c.height = 128;
+  c.width = 256;
+  c.height = 256;
   const ctx = c.getContext("2d");
-  const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0.0, "rgba(255, 224, 128, 0.92)");
-  g.addColorStop(0.32, "rgba(235, 178, 52, 0.52)");
-  g.addColorStop(0.68, "rgba(218, 152, 34, 0.14)");
-  g.addColorStop(1.0, "rgba(218, 152, 34, 0)");
+  const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0.0, "rgba(255, 246, 220, 0.55)");
+  g.addColorStop(0.28, "rgba(248, 226, 172, 0.28)");
+  g.addColorStop(0.58, "rgba(220, 204, 168, 0.08)");
+  g.addColorStop(1.0, "rgba(220, 204, 168, 0.0)");
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+}
+
+function makeLightConeTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 256;
+  const ctx = c.getContext("2d");
+  const gx = ctx.createLinearGradient(0, 128, 512, 128);
+  gx.addColorStop(0.0, "rgba(255, 242, 196, 0.42)");
+  gx.addColorStop(0.18, "rgba(255, 232, 164, 0.20)");
+  gx.addColorStop(0.58, "rgba(245, 214, 134, 0.06)");
+  gx.addColorStop(1.0, "rgba(245, 214, 134, 0.0)");
+  ctx.fillStyle = gx;
+  ctx.beginPath();
+  ctx.moveTo(0, 122);
+  ctx.lineTo(512, 12);
+  ctx.lineTo(512, 244);
+  ctx.lineTo(0, 134);
+  ctx.closePath();
+  ctx.fill();
   return new THREE.CanvasTexture(c);
 }
 
@@ -368,13 +391,13 @@ async function init() {
     return;
   }
 
-  // Wait briefly for Great Vibes cursive font before rendering bottle label canvas
+  // Wait briefly for Great Vibes cursive & Montserrat fonts before rendering textures
   try {
     if (document.fonts && document.fonts.load) {
       await Promise.race([
         Promise.all([
           document.fonts.load("400 120px 'Great Vibes'"),
-          document.fonts.load("700 120px Archivo"),
+          document.fonts.load("700 120px Montserrat"),
         ]),
         new Promise((r) => setTimeout(r, 1400)),
       ]);
@@ -419,7 +442,8 @@ async function init() {
   const labelTex = makeBottleLabelTexture();
   const glowTex = makeRadialGlow("rgba(242, 206, 98, 0.56)", "rgba(52, 118, 224, 0.24)");
   const shadowTex = makeShadowTexture();
-  const mistTex = makeMistParticleTexture();
+  const vaporTex = makeVaporPuffTexture();
+  const coneTex = makeLightConeTexture();
 
   /* Floor Shadow */
   const shadowMesh = new THREE.Mesh(
@@ -693,48 +717,139 @@ async function init() {
   capBody.position.y = BOTTLE.capH / 2;
   capGroup.add(capBody);
 
-  /* ---------- Ultra-Fine Golden-Amber Backlit Perfume Mist ---------- */
-  const MIST_COUNT = 980;
+  /* ---------- Premium Dual-Layer Volumetric Luxury Perfume Mist ---------- */
+  const nozzleTipX = 0.19;
+  const nozzleTipY = BOTTLE.h + BOTTLE.collarH + BOTTLE.nozzleH * 0.6 - 0.04;
+  const nozzleTipZ = 0.02;
+
+  // Layer 1: Soft backlit volumetric light cone emanating right out of the atomizer
+  const coneGeo = new THREE.PlaneGeometry(4.4, 2.35);
+  coneGeo.translate(2.2, 0, 0);
+  const coneMat = new THREE.MeshBasicMaterial({
+    map: coneTex,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+  });
+  const sprayCone = new THREE.Mesh(coneGeo, coneMat);
+  sprayCone.position.set(nozzleTipX, nozzleTipY, nozzleTipZ);
+  sprayCone.rotation.z = 0.12;
+  sprayCone.renderOrder = 6;
+  bottleGroup.add(sprayCone);
+
+  // Layer 2: Silky billowing vapor plume (large soft overlapping clouds — zero harsh dots!)
+  const PUFF_COUNT = 52;
+  const puffGroup = new THREE.Group();
+  puffGroup.renderOrder = 7;
+  bottleGroup.add(puffGroup);
+  const puffs = [];
+  const resetPuff = (p, preAge = 0) => {
+    p.mesh.position.set(nozzleTipX, nozzleTipY, nozzleTipZ);
+    const angle = (Math.random() - 0.36) * 0.62;
+    const spd = 2.0 + Math.random() * 2.2;
+    p.vx = Math.cos(angle) * spd;
+    p.vy = Math.sin(angle) * spd + 0.16;
+    p.vz = (Math.random() - 0.5) * 0.45;
+    p.life = preAge;
+    p.max = 0.85 + Math.random() * 0.85;
+    p.baseScale = 0.28 + Math.random() * 0.25;
+    p.rotSpd = (Math.random() - 0.5) * 0.8;
+    p.seed = Math.random() * Math.PI * 2;
+  };
+  for (let i = 0; i < PUFF_COUNT; i++) {
+    const mat = new THREE.SpriteMaterial({
+      map: vaporTex,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      color: i % 3 === 0 ? "#fff6de" : "#f5dca0",
+      blending: THREE.NormalBlending,
+    });
+    const sprite = new THREE.Sprite(mat);
+    puffGroup.add(sprite);
+    const p = { mesh: sprite, mat };
+    resetPuff(p, Math.random() * 1.4);
+    puffs.push(p);
+  }
+
+  // Layer 3: Ultra-fine micro-droplet shimmer (custom GLSL shader — silky champagne mist!)
+  const MIST_COUNT = 1600;
   const mistPos = new Float32Array(MIST_COUNT * 3);
+  const mistAlpha = new Float32Array(MIST_COUNT);
+  const mistSize = new Float32Array(MIST_COUNT);
   const mistVel = [];
   const mistLife = new Float32Array(MIST_COUNT);
   const mistMax = new Float32Array(MIST_COUNT);
 
-  const nozzleTipY = BOTTLE.h + BOTTLE.collarH + BOTTLE.nozzleH * 0.6 - 0.04;
   const resetParticle = (i, age = 0) => {
-    mistPos[i * 3] = 0.20;
+    mistPos[i * 3] = nozzleTipX;
     mistPos[i * 3 + 1] = nozzleTipY;
-    mistPos[i * 3 + 2] = 0.02;
+    mistPos[i * 3 + 2] = nozzleTipZ;
 
-    const coneSpread = Math.pow(Math.random(), 0.75);
-    const angle = (Math.random() - 0.42) * 1.15;
-    const speed = 1.6 + Math.random() * 4.4;
+    // Tight silky jet fanning smoothly into a broad feathered veil
+    const spread = Math.pow(Math.random(), 1.35);
+    const angle = (Math.random() - 0.44) * 0.92 * spread;
+    const spd = 2.6 + Math.random() * 5.2;
     mistVel[i] = {
-      x: speed,
-      y: Math.sin(angle) * speed * 0.46 + 0.3,
-      z: (Math.random() - 0.5) * speed * 0.52 * coneSpread,
+      x: Math.cos(angle) * spd,
+      y: Math.sin(angle) * spd + 0.24,
+      z: (Math.random() - 0.5) * 1.55 * spread,
       seed: Math.random() * Math.PI * 2,
+      size: 2.0 + Math.random() * 4.4,
     };
     mistLife[i] = age;
-    mistMax[i] = 0.55 + Math.random() * 1.15;
+    mistMax[i] = 0.55 + Math.random() * 1.1;
+    mistAlpha[i] = 0;
+    mistSize[i] = mistVel[i].size;
   };
-  for (let i = 0; i < MIST_COUNT; i++) resetParticle(i, Math.random() * 1.5);
+  for (let i = 0; i < MIST_COUNT; i++) resetParticle(i, Math.random() * 1.4);
 
   const mistGeo = new THREE.BufferGeometry();
   mistGeo.setAttribute("position", new THREE.BufferAttribute(mistPos, 3));
+  mistGeo.setAttribute("aAlpha", new THREE.BufferAttribute(mistAlpha, 1));
+  mistGeo.setAttribute("aSize", new THREE.BufferAttribute(mistSize, 1));
 
-  const mistMat = new THREE.PointsMaterial({
-    map: mistTex,
-    size: 0.26,
+  const mistShaderMat = new THREE.ShaderMaterial({
     transparent: true,
-    opacity: 0,
     depthWrite: false,
-    blending: THREE.NormalBlending,
-    color: "#ffcf58",
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uPower: { value: 0 },
+      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      uColorCore: { value: new THREE.Color("#fff5d6") },
+      uColorRim: { value: new THREE.Color("#ecc466") },
+    },
+    vertexShader: `
+      attribute float aAlpha;
+      attribute float aSize;
+      uniform float uPixelRatio;
+      varying float vAlpha;
+      void main() {
+        vAlpha = aAlpha;
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = aSize * uPixelRatio * (18.0 / -mvPosition.z);
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `,
+    fragmentShader: `
+      uniform float uPower;
+      uniform vec3 uColorCore;
+      uniform vec3 uColorRim;
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+        if (d > 1.0) discard;
+        float soft = pow(1.0 - d, 2.3);
+        vec3 col = mix(uColorCore, uColorRim, smoothstep(0.0, 0.85, d));
+        gl_FragColor = vec4(col, soft * vAlpha * uPower * 0.42);
+      }
+    `,
   });
 
-  const mistPoints = new THREE.Points(mistGeo, mistMat);
-  mistPoints.renderOrder = 7;
+  const mistPoints = new THREE.Points(mistGeo, mistShaderMat);
+  mistPoints.renderOrder = 8;
   bottleGroup.add(mistPoints);
 
   /* ---------- Responsive Camera Framing (Full Box + Bottle + Cap + Clean Claim Sky!) ---------- */
@@ -844,27 +959,64 @@ async function init() {
     capGroup.position.x = -capLift * 0.24;
     capGroup.rotation.set(-0.24 * capLift, capLift * Math.PI * 2.0, 0.16 * capLift);
 
-    // Golden-amber silky mist particle plume
-    const posArr = mistGeo.attributes.position.array;
-    const emitting = sprayPower > 0.02;
-    mistMat.opacity = sprayPower * 0.62;
+    // Update Dual-Layer Luxury Volumetric Perfume Mist
+    const emitting = sprayPower > 0.015;
+    coneMat.opacity = sprayPower * (0.58 + 0.14 * Math.sin(elapsed * 9.0));
+    sprayCone.scale.set(0.85 + 0.28 * sprayPower, 0.8 + 0.26 * sprayPower, 1);
+    mistShaderMat.uniforms.uPower.value = sprayPower;
 
     if (emitting) {
+      // Update silky billowing vapor puffs
+      for (let i = 0; i < PUFF_COUNT; i++) {
+        const p = puffs[i];
+        p.life += dt * (0.95 + sprayPower * 0.65);
+        if (p.life >= p.max) {
+          resetPuff(p, 0);
+        } else {
+          const t = p.life / p.max;
+          const drag = Math.pow(0.18, dt);
+          p.vx *= drag;
+          p.vy *= Math.pow(0.45, dt);
+          p.vz *= drag;
+          p.mesh.position.x += p.vx * dt;
+          p.mesh.position.y += (p.vy + Math.sin(elapsed * 1.9 + p.seed) * 0.14) * dt;
+          p.mesh.position.z += p.vz * dt;
+          const s = p.baseScale + t * 2.15;
+          p.mesh.scale.set(s * 1.25, s * 0.92, 1);
+          p.mat.rotation += p.rotSpd * dt;
+          // Smooth bell curve opacity: whisper-soft birth -> lush veil -> invisible dissolve
+          p.mat.opacity = Math.sin(t * Math.PI) * 0.22 * sprayPower * (1 - t * 0.3);
+        }
+      }
+
+      // Update ultra-fine champagne micro-shimmer particles
+      const posArr = mistGeo.attributes.position.array;
+      const alphaArr = mistGeo.attributes.aAlpha.array;
+      const sizeArr = mistGeo.attributes.aSize.array;
       for (let i = 0; i < MIST_COUNT; i++) {
-        mistLife[i] += dt * (1.05 + sprayPower * 0.75);
+        mistLife[i] += dt * (1.0 + sprayPower * 0.7);
         if (mistLife[i] >= mistMax[i]) {
           resetParticle(i, 0);
         } else {
+          const t = mistLife[i] / mistMax[i];
           const v = mistVel[i];
-          v.x *= 0.962;
-          v.y *= 0.984;
-          v.z *= 0.984;
+          const drag = Math.pow(0.16, dt);
+          v.x *= drag;
+          v.y *= Math.pow(0.55, dt);
+          v.z *= drag;
           posArr[i * 3] += v.x * dt;
-          posArr[i * 3 + 1] += (v.y + Math.sin(elapsed * 2.4 + v.seed) * 0.24) * dt;
+          posArr[i * 3 + 1] += (v.y + Math.sin(elapsed * 2.8 + v.seed) * 0.18 + t * 0.26) * dt;
           posArr[i * 3 + 2] += v.z * dt;
+          const twinkle = 0.72 + 0.28 * Math.sin(elapsed * 14.0 + v.seed * 6.0);
+          alphaArr[i] = Math.sin(Math.pow(t, 0.55) * Math.PI) * twinkle;
+          sizeArr[i] = v.size * (0.55 + t * 1.2);
         }
       }
       mistGeo.attributes.position.needsUpdate = true;
+      mistGeo.attributes.aAlpha.needsUpdate = true;
+      mistGeo.attributes.aSize.needsUpdate = true;
+    } else {
+      for (let i = 0; i < PUFF_COUNT; i++) puffs[i].mat.opacity = 0;
     }
 
     // Smooth camera dolly

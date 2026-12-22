@@ -1,0 +1,21 @@
+{
+  "name": "Khubsurat — House of Priest",
+  "short_name": "Khubsurat",
+  "description": "Khubsurat (Khubsuratt) 50 ml Extrait De Parfum by House of Priest — 30% Pure Parfum crafted in Surat, Gujarat.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071022",
+  "theme_color": "#0B1933",
+  "icons": [
+    {
+      "src": "assets/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

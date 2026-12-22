@@ -4,6 +4,19 @@
    Palette derived from the Khubsurat cobalt-blue & amber-gold bottle
    ============================================================ */
 
+/* Optional self-hosted licensed Ryfenot font hook:
+   If you purchase Ryfenot from Creative Fabrica (IqsiartStudio),
+   place Ryfenot.woff2 inside assets/fonts/ and uncomment below —
+   every large display heading will switch to Ryfenot automatically!
+@font-face {
+  font-family: "Ryfenot";
+  src: url("assets/fonts/Ryfenot.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
 :root {
   --blue: #1B4B96;
   --blue-mid: #163E80;
@@ -24,8 +37,11 @@
   --error-dark: #F9C6D2;
   --error-light: #A3214A;
 
-  --font-body: "Questrial", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
-  --font-label: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  /* Luxury high-contrast serif display headings (Ryfenot if licensed locally -> Bodoni Moda free Google Font match) */
+  --font-display: "Ryfenot", "Bodoni Moda", "Playfair Display", Georgia, serif;
+  /* Montserrat for crisp modern body, UI labels, buttons & small text */
+  --font-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Montserrat", "Helvetica Neue", Arial, sans-serif;
 
   --ease: cubic-bezier(.16, 1, .3, 1);
   --gutter: 20px;
@@ -109,17 +125,17 @@ button {
 
 .band-title {
   margin: 0;
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: clamp(28px, 7.4vw, 40px);
-  line-height: 1.15;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(32px, 8vw, 46px);
+  line-height: 1.08;
+  letter-spacing: .01em;
+  text-transform: none;
 }
 
 @media (min-width: 900px) {
   .band-title {
-    font-size: clamp(40px, 3.6vw, 52px);
+    font-size: clamp(44px, 4vw, 58px);
   }
 }
 
@@ -425,13 +441,13 @@ button {
   margin: 0;
   text-align: center;
   text-wrap: balance;
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: clamp(24px, 3.6vw, 52px);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 56px);
+  line-height: 1.06;
+  letter-spacing: .005em;
   color: #FFFFFF;
-  text-shadow: 0 10px 32px rgba(4, 10, 24, 0.35);
+  text-shadow: 0 10px 32px rgba(4, 10, 24, 0.38);
   transform: translate3d(0, calc(-50% + (1 - var(--in)) * 28px - var(--out) * 22px), 0);
   opacity: calc(var(--in) - var(--out));
 }
@@ -578,11 +594,39 @@ button {
   color: var(--ink-on-dark);
 }
 
-/* ---------- 2. Product Showcase / Buy Block ---------- */
+/* ---------- 2. Product Showcase / Buy Block (50% translucent ambient luxury backdrop!) ---------- */
 .shop {
-  background: var(--light);
+  position: relative;
+  overflow: hidden;
+  background: #071022;
   color: var(--ink-dark);
   padding-block: 64px 76px;
+}
+
+.shop::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  background: url("assets/khubsurat-30-percent-pure-parfum-ifra-certified.jpg") center / cover no-repeat;
+  opacity: 0.5;
+  filter: blur(18px) saturate(1.25);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.shop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, rgba(238, 242, 249, 0.56) 0%, rgba(238, 242, 249, 0.68) 55%, rgba(214, 226, 246, 0.62) 100%);
+  pointer-events: none;
+}
+
+.shop > .container {
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 900px) {
@@ -596,12 +640,20 @@ button {
   grid-template-columns: minmax(0, 1fr);
   gap: 36px;
   align-items: start;
+  padding: 22px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: 0 30px 80px rgba(7, 16, 34, 0.18);
 }
 
 @media (min-width: 900px) {
   .shop-grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-    gap: 72px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: 56px;
+    padding: 40px;
   }
 }
 
@@ -624,8 +676,8 @@ button {
   scroll-behavior: smooth;
   scrollbar-width: none;
   border-radius: 18px;
-  background: radial-gradient(ellipse 80% 70% at 50% 50%, #F7FAFF, #E6EDF7 60%, #D5E0F0);
-  box-shadow: 0 22px 54px rgba(11, 25, 51, 0.10);
+  background: radial-gradient(ellipse 85% 75% at 50% 50%, #F7FAFF, #E7EDF7 65%, #D8E2F2);
+  box-shadow: 0 22px 54px rgba(11, 25, 51, 0.12);
 }
 
 .gallery-track::-webkit-scrollbar {
@@ -634,18 +686,20 @@ button {
 
 .gallery-slide {
   flex: 0 0 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
+  max-height: 620px;
   scroll-snap-align: center;
   position: relative;
   overflow: hidden;
   display: grid;
   place-items: center;
+  padding: 0;
 }
 
 .gallery-slide img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -756,18 +810,18 @@ button {
 
 .showcase-title {
   margin: 0;
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: clamp(32px, 8vw, 44px);
-  line-height: 1.08;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(38px, 9.5vw, 54px);
+  line-height: 1.02;
+  letter-spacing: .01em;
+  text-transform: none;
   color: var(--navy);
 }
 
 @media (min-width: 900px) {
   .showcase-title {
-    font-size: clamp(42px, 3.8vw, 56px);
+    font-size: clamp(50px, 4.4vw, 68px);
   }
 }
 
@@ -1277,8 +1331,9 @@ button {
 }
 
 .stat-num {
-  font-family: var(--font-body);
-  font-size: clamp(64px, 12vw, 88px);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(68px, 12vw, 94px);
   line-height: 0.95;
   color: var(--gold);
   letter-spacing: -0.02em;
@@ -1759,12 +1814,12 @@ button {
 
 .notify-title {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: 28px;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: .01em;
+  text-transform: none;
   color: var(--navy);
 }
 
