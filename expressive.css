@@ -1491,6 +1491,19 @@ button, input {
   border-radius: 180px 180px 42px 42px;
 }
 
+/* Keep badges & expand button cleanly inside the flat bottom corners of arch cards */
+.m3-mcard-arch .m3-mcard-badges {
+  top: auto;
+  bottom: 12px;
+  left: 12px;
+}
+
+.m3-mcard-arch .m3-expand-btn {
+  top: auto;
+  bottom: 12px;
+  right: 12px;
+}
+
 .m3-mcard-img {
   position: relative;
   overflow: hidden;
