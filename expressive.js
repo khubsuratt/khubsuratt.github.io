@@ -200,3 +200,12 @@
     });
   }
 })();
+
+/* Wire spotlight DM button directly to Lightbox card #7 */
+(() => {
+  const zoomBtn = document.getElementById("proofZoomBtn");
+  const reviewCard = document.querySelector('.m3-mcard[data-index="7"]');
+  if (zoomBtn && reviewCard) {
+    zoomBtn.addEventListener("click", () => reviewCard.click());
+  }
+})();
